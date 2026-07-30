@@ -59,10 +59,6 @@ Setiap modul kerentanan mencakup:
 - Pengetahuan dasar tentang cara kerja server dan database
 - Lingkungan pengujian yang aman (disarankan menggunakan mesin virtual atau lingkungan terisolasi)
 
-## Peringatan
+## Peringatan!
 
 Modul ini ditujukan untuk **tujuan edukasi dan pengujian yang sah**. Jangan gunakan pengetahuan dari modul ini untuk melakukan serangan terhadap sistem tanpa izin tertulis dari pemilik sistem.
-
-## Lisensi
-
-Modul ini dibuat untuk tujuan pembelajaran keamanan web. 🙏🏻
