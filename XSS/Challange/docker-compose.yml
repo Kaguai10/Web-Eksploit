@@ -1,0 +1,29 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - internal
+
+  backend:
+    build: ./backend
+    environment:
+      - FRONTEND_URL=http://frontend:80
+      - BOT_URL=http://bot:4000
+    networks:
+      - internal
+
+  bot:
+    build: ./bot
+    environment:
+      - FLAG=LKS{fakeflag}
+      - FRONTEND_URL=http://frontend:80
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

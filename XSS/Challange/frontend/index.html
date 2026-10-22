@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGL Leakz</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f9f6f1;
+      color: #2c2c2c;
+      min-height: 100vh;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #e5e0d8;
+      padding: 0 2.5rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+      cursor: pointer;
+    }
+
+    .nav-logo span { color: #c0392b; }
+    .nav-right { font-size: 0.82rem; color: #999; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    .container { max-width: 720px; margin: 3.5rem auto; padding: 0 1.5rem; }
+
+    .page-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 0.6rem;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .page-heading {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .form-group { margin-bottom: 1.4rem; }
+
+    label {
+      display: block;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #777;
+      margin-bottom: 0.45rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #ddd8d0;
+      border-radius: 6px;
+      padding: 0.7rem 0.9rem;
+      color: #2c2c2c;
+      font-size: 1rem;
+      font-family: 'Georgia', serif;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #c0392b;
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.08);
+    }
+
+    textarea { resize: vertical; min-height: 160px; line-height: 1.65; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.5rem;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.9rem;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+    .btn-publish { background: #1a1a1a; color: #fff; }
+
+    .btn-report {
+      background: transparent;
+      border: 1px solid #ddd8d0;
+      color: #999;
+      font-size: 0.8rem;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+    }
+
+    .btn-report:hover { border-color: #c0392b; color: #c0392b; opacity: 1; }
+
+    .divider { border: none; border-top: 1px solid #e5e0d8; margin: 2rem 0; }
+
+    .post-meta { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.4rem; }
+
+    .post-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e5e0d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #888;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .post-meta-info { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .post-author { font-size: 0.88rem; font-weight: 600; color: #2c2c2c; }
+    .post-date { font-size: 0.76rem; color: #aaa; }
+
+    .post-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.25;
+      margin-bottom: 1.4rem;
+      letter-spacing: -0.3px;
+    }
+
+    .post-body { font-size: 1.05rem; line-height: 1.85; color: #3a3a3a; }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2.5rem;
+    }
+
+    .post-footer-left { display: flex; align-items: center; gap: 0.8rem; }
+
+    .reaction-btn {
+      background: none;
+      border: 1px solid #e5e0d8;
+      border-radius: 20px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: #888;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      transition: border-color 0.15s;
+    }
+
+    .reaction-btn:hover { border-color: #c0392b; color: #c0392b; }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #fff;
+      border: 1px solid #e5e0d8;
+      border-radius: 8px;
+      padding: 0.85rem 1.3rem;
+      font-size: 0.88rem;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #2c2c2c;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.22s;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.success { border-left: 3px solid #27ae60; }
+    .toast.error   { border-left: 3px solid #c0392b; }
+
+    #home-view, #post-view { display: none; }
+    #home-view.active, #post-view.active { display: block; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo" onclick="showHome()">NGL<span>&nbsp;Leakz</span></span>
+  <span class="nav-right">Share your thoughts</span>
+</nav>
+
+<div class="container">
+
+  <div id="home-view" class="active">
+    <div class="page-label">New Post</div>
+    <div class="page-heading">What's on your mind?</div>
+    <div class="form-group">
+      <label>Title</label>
+      <input id="title" type="text" placeholder="Give your post a title..." />
+    </div>
+    <div class="form-group">
+      <label>Body</label>
+      <textarea id="content" placeholder="Write something interesting..."></textarea>
+    </div>
+    <button class="btn btn-publish" onclick="createPost()">Publish Post</button>
+  </div>
+
+  <div id="post-view">
+    <div class="post-meta">
+      <div class="post-avatar" id="view-avatar">A</div>
+      <div class="post-meta-info">
+        <div class="post-author">Anonymous</div>
+        <div class="post-date" id="view-date"></div>
+      </div>
+    </div>
+    <div class="post-title" id="view-title"></div>
+    <div class="post-body" id="view-content"></div>
+    <hr class="divider" />
+    <div class="post-footer">
+      <div class="post-footer-left">
+        <button class="reaction-btn">👍 Like</button>
+        <button class="reaction-btn">💬 Reply</button>
+      </div>
+      <button class="btn btn-report" onclick="reportPost()">⚑ Report</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API = '/api';
+  let currentId = null;
+
+  function showHome() {
+    document.getElementById('home-view').classList.add('active');
+    document.getElementById('post-view').classList.remove('active');
+    history.pushState({}, '', '/');
+  }
+
+  function showPost(id, data) {
+    currentId = id;
+    document.getElementById('view-avatar').textContent = data.title.charAt(0).toUpperCase();
+    document.getElementById('view-title').textContent = data.title;
+    document.getElementById('view-content').innerHTML = data.content;
+    document.getElementById('view-date').textContent = new Date().toLocaleDateString('en-US', {
+      year: 'numeric', month: 'long', day: 'numeric'
+    });
+    document.getElementById('home-view').classList.remove('active');
+    document.getElementById('post-view').classList.add('active');
+    history.pushState({}, '', '/post/' + id);
+  }
+
+  function toast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show ' + type;
+    setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  async function createPost() {
+    const title = document.getElementById('title').value.trim();
+    const content = document.getElementById('content').value.trim();
+    if (!title || !content) return toast('Please fill in all fields.', 'error');
+    const res = await fetch(API + '/post', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, content }),
+    });
+    const data = await res.json();
+    if (data.id) loadPost(data.id);
+    else toast('Something went wrong.', 'error');
+  }
+
+  async function loadPost(id) {
+    const res = await fetch(API + '/post/' + id);
+    if (!res.ok) return toast('Post not found.', 'error');
+    showPost(id, await res.json());
+  }
+
+  async function reportPost() {
+    if (!currentId) return;
+    const res = await fetch(API + '/report/' + currentId, { method: 'POST' });
+    const data = await res.json();
+    if (res.ok) toast('Post reported. Our team will review it shortly.');
+    else toast(data.error || 'Failed to report.', 'error');
+  }
+
+  const path = window.location.pathname;
+  if (path.startsWith('/post/')) loadPost(path.split('/post/')[1]);
+</script>
+</body>
+</html>
